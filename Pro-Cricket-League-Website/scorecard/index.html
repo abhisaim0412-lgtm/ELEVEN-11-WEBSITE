@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>ELEVEN 11 — Live Scorecard</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .back-home{
+    position:fixed; top:18px; left:18px; z-index:500;
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:#F1D375; text-decoration:none;
+    background:rgba(6,14,30,0.55); border:1px solid rgba(223,161,32,0.4);
+    padding:10px 16px; border-radius:999px; backdrop-filter:blur(6px);
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .back-home:hover{ border-color:#DFA120; background:rgba(223,161,32,0.12); }
+</style>
+</head>
+<body>
+
+<a href="../index.html" class="back-home">&larr; ELEVEN 11 Home</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="brand">
+      <div class="brand-badge">E11</div>
+      <div class="brand-text">
+        <div class="name">ELEVEN 11</div>
+        <div class="tag">Live Scorecard · ELEVEN 11</div>
+      </div>
+    </div>
+    <div class="tournament-picker">
+      <label for="tournament-select">Tournament</label>
+      <select id="tournament-select"></select>
+    </div>
+  </div>
+</header>
+
+<div id="hero-root"></div>
+
+<div id="loading-state" class="state-msg">
+  <div class="spinner"></div>
+  Fetching live data from ELEVEN 11…
+</div>
+
+<div id="error-state" class="state-msg error" style="display:none;"></div>
+
+<div id="app-root" style="display:none;">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="points"><span class="num">01</span>Points Table</button>
+    <button class="tab-btn" data-tab="batters"><span class="num">02</span>Top Batters</button>
+    <button class="tab-btn" data-tab="bowlers"><span class="num">03</span>Top Bowlers</button>
+    <button class="tab-btn" data-tab="allrounders"><span class="num">04</span>All-Rounders</button>
+    <button class="tab-btn" data-tab="records"><span class="num">05</span>Record Breakers</button>
+    <button class="tab-btn" data-tab="ai-rankings"><span class="num">06</span>AI Rankings</button>
+  </div>
+
+  <div class="content">
+
+    <div class="panel active" id="points">
+      <div class="section-head"><h2>Team Rankings</h2><span class="sub">live standings from ELEVEN 11</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Team</th><th class="num">Played</th><th class="num">Runs</th><th class="num">Wkts</th><th class="num">Points</th></tr>
+          </thead>
+          <tbody id="points-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="batters">
+      <div class="section-head player-section-head">
+        <div>
+          <h2>Tournament Top Batters</h2>
+          <span class="sub">ranked by runs scored</span>
+        </div>
+        <span class="showing-count" id="batters-count"></span>
+      </div>
+      <div class="player-grid" id="batters-grid"></div>
+    </div>
+
+    <div class="panel" id="bowlers">
+      <div class="section-head player-section-head">
+        <div>
+          <h2>Tournament Top Bowlers</h2>
+          <span class="sub">ranked by wickets taken</span>
+        </div>
+        <span class="showing-count" id="bowlers-count"></span>
+      </div>
+      <div class="player-grid" id="bowlers-grid"></div>
+    </div>
+
+    <div class="panel" id="allrounders">
+      <div class="section-head player-section-head">
+        <div>
+          <h2>Top All-Rounders</h2>
+          <span class="sub">combined batting + bowling AI points</span>
+        </div>
+        <span class="showing-count" id="allrounders-count"></span>
+      </div>
+      <div class="player-grid" id="allrounders-grid"></div>
+    </div>
+
+    <div class="panel" id="records">
+      <div class="section-head"><h2>Biggest Victory Margins</h2><span class="sub">top run-margin wins</span></div>
+      <div class="cards" id="margins-cards"></div>
+
+      <div class="section-head"><h2>Biggest Team Totals</h2><span class="sub">highest innings scores</span></div>
+      <div class="cards" id="totals-cards"></div>
+    </div>
+
+    <div class="panel" id="ai-rankings">
+      <div class="section-head"><h2>AI Team Rankings</h2><span class="sub">ELEVEN 11 AI performance &amp; points model</span></div>
+      <div class="team-tier-podium" id="ai-rank-podium"></div>
+      <div class="team-tier-list" id="ai-rank-list"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span id="footer-name">ELEVEN 11</span>
+    <span>Live from ELEVEN 11</span>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

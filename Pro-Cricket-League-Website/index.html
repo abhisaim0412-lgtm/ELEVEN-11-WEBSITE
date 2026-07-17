@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1280" />
+<title>ELEVEN 11 — Where Champions Rise</title>
+<meta name="description" content="Official team showcase for the Pro Cricket League — logos, jerseys, and franchise profiles." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- preloader -->
+<div id="preloader">
+  <div class="preloader-mark">ELEVEN 11</div>
+  <div class="preloader-bar"></div>
+</div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="mouse-glow"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo">ELEVEN 11</a>
+  <ul class="nav-links">
+    <li><a href="#teams">Teams</a></li>
+    <li><a href="#champions">Top Performers</a></li>
+    <li><a href="#reveals">Reveals</a></li>
+    <li><a href="#jerseys">Jerseys</a></li>
+    <li><a href="#logos">Crests</a></li>
+    <li><a href="#featured">Featured</a></li>
+    <li><a href="scorecard/index.html">Live Scorecard</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#teams" class="btn btn-ghost btn-sm">Explore Teams</a>
+    <button class="btn btn-gold btn-sm" id="openRegisterTop">Register</button>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#teams">Teams</a>
+  <a href="#champions">Top Performers</a>
+  <a href="#reveals">Reveals</a>
+  <a href="#jerseys">Jerseys</a>
+  <a href="#logos">Crests</a>
+  <a href="#featured">Featured</a>
+  <a href="scorecard/index.html">Live Scorecard</a>
+  <button class="btn btn-gold" id="openRegisterMobile" style="margin-top:20px;">Register</button>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="videos/hero-bg-poster.webp">
+    <source src="videos/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-bg-scrim"></div>
+  <div class="stadium-bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="fieldGlow" cx="50%" cy="100%" r="80%">
+          <stop offset="0%" stop-color="#173f7a" stop-opacity="0.5"/>
+          <stop offset="55%" stop-color="#0d2452" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#0A1F44" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="standGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#132C5C"/>
+          <stop offset="100%" stop-color="#0A1F44"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="800" cy="980" rx="1400" ry="420" fill="url(#fieldGlow)"/>
+      <path d="M0,650 Q800,520 1600,650 L1600,900 L0,900 Z" fill="url(#standGrad)"/>
+      <ellipse cx="800" cy="900" rx="900" ry="120" fill="#0F2A56" opacity="0.5"/>
+      <ellipse cx="800" cy="900" rx="560" ry="70" fill="#15356B" opacity="0.4"/>
+      <g stroke="#3A5590" stroke-width="1.4" opacity="0.4">
+        <line x1="0" y1="700" x2="1600" y2="700"/>
+        <line x1="0" y1="740" x2="1600" y2="740"/>
+        <line x1="0" y1="780" x2="1600" y2="780"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="fl-holder">
+    <div class="floodlight fl-1"></div>
+    <div class="floodlight fl-2"></div>
+    <div class="floodlight fl-3"></div>
+    <div class="floodlight fl-4"></div>
+  </div>
+
+  <div id="hero-smoke">
+    <div class="smoke-blob smoke-1"></div>
+    <div class="smoke-blob smoke-2"></div>
+    <div class="smoke-blob smoke-3"></div>
+  </div>
+  <canvas id="hero-particles"></canvas>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">Season One · Est. 2026</span>
+      <h1 class="hero-title">
+        <span class="line1">ELEVEN 11</span>
+        <span class="line2">LEAGUE</span>
+      </h1>
+      <p class="hero-tag">“ Where <em>Champions</em> Rise. ”</p>
+      <div class="hero-ctas">
+        <a href="#teams" class="btn btn-gold">Explore Teams</a>
+        <a href="#jerseys" class="btn btn-ghost">View Jerseys</a>
+        <button class="btn btn-outline-blue" id="openRegisterHero">Register</button>
+      </div>
+    </div>
+    <div class="hero-trophy">
+      <div class="trophy-glow"></div>
+      <img id="trophy-img" src="images/trophy.webp" alt="League Trophy">
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Scroll</span><div class="stick"></div></div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== TEAM SHOWCASE ===================== -->
+<section id="teams">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Franchises</span>
+      <h2>Eight Crests. One League.</h2>
+      <p>Every franchise built around a distinct identity — colors sampled directly from the official kit, mottos forged for the biggest moments under the lights.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== FEATURED TEAM ===================== -->
+<section id="featured">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Franchise Spotlight</span>
+      <h2>Under The Lights</h2>
+      <p>One franchise, front and center. Tap a crest to spotlight a different team.</p>
+    </div>
+    <div class="featured glass reveal-scale" id="featuredPanel">
+      <div class="featured-tabs" id="featuredTabs"></div>
+      <div class="featured-grid" id="featuredContent"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== JERSEY REVEAL FILMS ===================== -->
+<section id="reveals">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Straight From The Dressing Room</span>
+      <h2>Jersey Reveal Films</h2>
+      <p>Every franchise dropped its kit in style. Press play on any reel for the full reveal, sound on.</p>
+    </div>
+  </div>
+  <div class="reel-wrap">
+    <div class="reel-track" id="reelTrack"></div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== JERSEY GALLERY ===================== -->
+<section id="jerseys">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Official Kits</span>
+      <h2>Jersey Gallery</h2>
+      <p>Studio-lit renders of every franchise jersey — download a poster-ready image for any team.</p>
+    </div>
+    <div class="jersey-marquee-wrap">
+      <div class="jersey-grid" id="jerseyGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== LOGO GALLERY ===================== -->
+<section id="logos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Franchise Crests</span>
+      <h2>Logo Gallery</h2>
+      <p>Tap any crest to view it fullscreen on a luxury black backdrop.</p>
+    </div>
+    <div class="logo-marquee-wrap">
+      <div class="logo-grid" id="logoGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== TEAMS SLIDER ===================== -->
+<section id="slider-section" style="padding-top:100px;padding-bottom:100px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">All Franchises</span>
+      <h2>The Full Roster of Teams</h2>
+    </div>
+  </div>
+  <div class="slider-wrap">
+    <div class="slider-track" id="sliderTrack"></div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== TOP PERFORMERS (LIVE) ===================== -->
+<section id="champions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="live-dot"></span>Live From Pro Corporate League</span>
+      <h2>Top Performers</h2>
+      <p>Straight off the live tournament feed — the sides on top of the table, the bats on fire, and the arms wrecking stumps right now.</p>
+    </div>
+
+    <div id="championsLoading" class="champions-state">
+      <div class="spinner"></div>
+      Fetching live standings…
+    </div>
+    <div id="championsError" class="champions-state champions-error" style="display:none;"></div>
+
+    <div id="championsWrap" style="display:none;">
+
+      <div class="perf-panel reveal">
+        <div class="perf-panel-head">
+          <div>
+            <h3>AI Team Rankings</h3>
+            <span class="perf-panel-sub">ELEVEN 11 AI performance &amp; points model</span>
+          </div>
+        </div>
+        <div class="team-tier-podium" id="teamsPodium"></div>
+      </div>
+
+      <div class="perf-panel reveal">
+        <div class="perf-panel-head">
+          <div>
+            <h3>Tournament Top Batters</h3>
+            <span class="perf-panel-sub">ranked by runs scored</span>
+          </div>
+          <span class="showing-count" id="battersCount"></span>
+        </div>
+        <div class="player-grid" id="battersGrid"></div>
+      </div>
+
+      <div class="perf-panel reveal">
+        <div class="perf-panel-head">
+          <div>
+            <h3>Tournament Top Bowlers</h3>
+            <span class="perf-panel-sub">ranked by wickets taken</span>
+          </div>
+          <span class="showing-count" id="bowlersCount"></span>
+        </div>
+        <div class="player-grid" id="bowlersGrid"></div>
+      </div>
+
+      <div class="champions-cta">
+        <a href="scorecard/index.html" class="btn btn-gold">View Full Live Scorecard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-glow"></div>
+
+<!-- ===================== SPONSORS ===================== -->
+<section id="sponsors" style="padding-top:100px;padding-bottom:100px;">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">In Partnership With</span>
+      <h2>Tournament Sponsors</h2>
+    </div>
+  </div>
+  <div class="sponsor-wrap">
+    <div class="sponsor-track" id="sponsorTrack"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div class="footer-logo">ELEVEN 11</div>
+        <p style="max-width:32ch;">Eight franchises. One trophy. The league where champions rise.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1"/></svg>
+          </a>
+          <a href="#" aria-label="X / Twitter">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.9L4.5 22H1.3l8.1-9.3L1 2h7l4.9 6.3L18.9 2Z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5 15 12l-5 2.5Z" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h2V4h-2a4 4 0 0 0-4 4v2H9v4h2v6h4v-6h2.5l.5-4H15V8Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#teams">Teams</a>
+        <a href="#champions">Top Performers</a>
+        <a href="#jerseys">Jerseys</a>
+        <a href="#logos">Crests</a>
+        <a href="scorecard/index.html">Live Scorecard</a>
+      </div>
+      <div class="footer-col">
+        <h5>League</h5>
+        <a href="#">Fixtures</a>
+        <a href="#">Points Table</a>
+        <a href="#">News</a>
+        <a href="#">Media</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>partnerships@eleven11.example</p>
+        <p>press@eleven11.example</p>
+        <p>New Delhi, India</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ELEVEN 11. All rights reserved.</span>
+      <a href="#" id="privacyLink">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== TEAM DETAIL OVERLAY ===================== -->
+<div class="detail-overlay" id="detailOverlay">
+  <button class="btn btn-ghost btn-sm detail-close" id="detailClose">✕ Close</button>
+  <div class="detail-inner" id="detailInner"></div>
+</div>
+
+<!-- ===================== LOGO FULLSCREEN MODAL ===================== -->
+<div class="logo-modal" id="logoModal">
+  <button class="close-x" id="logoModalClose">✕ Close</button>
+  <img id="logoModalImg" src="" alt="" />
+</div>
+
+<!-- ===================== VIDEO REVEAL MODAL ===================== -->
+<div class="video-modal" id="videoModal">
+  <button class="close-x" id="videoModalClose">✕ Close</button>
+  <div class="video-modal-inner">
+    <div class="video-modal-frame">
+      <video id="videoModalPlayer" playsinline controls></video>
+    </div>
+    <div class="video-modal-meta">
+      <img id="videoModalLogo" src="" alt="">
+      <div>
+        <h4 id="videoModalName"></h4>
+        <span id="videoModalCity"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== REGISTER MODAL ===================== -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal-box">
+    <button class="modal-close" id="registerClose">✕</button>
+    <div id="registerForm">
+      <h3>Register Interest</h3>
+      <p class="sub">Tell us who you're backing this season.</p>
+      <form id="regForm">
+        <div class="form-row">
+          <label for="regName">Full Name</label>
+          <input id="regName" type="text" placeholder="Your name" required />
+        </div>
+        <div class="form-row">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label for="regTeam">Favorite Franchise</label>
+          <select id="regTeam"></select>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Submit</button>
+      </form>
+    </div>
+    <div class="form-success" id="regSuccess">
+      <div class="check">✓</div>
+      <h3>You're In.</h3>
+      <p class="sub">Thanks for registering interest in the Pro Cricket League. Keep an eye on your inbox.</p>
+      <button class="btn btn-ghost" id="regDone" style="width:100%;">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PRIVACY MODAL ===================== -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box" style="max-width:560px;">
+    <button class="modal-close" id="privacyClose">✕</button>
+    <h3>Privacy Policy</h3>
+    <p class="sub" style="max-height:50vh; overflow-y:auto; line-height:1.8;">
+      This is a template showcase site built for the Pro Cricket League. No personal data submitted through this
+      demo is transmitted or stored anywhere — the registration form is illustrative only. Replace this section
+      with your organization's real privacy policy before taking the site live.
+    </p>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+<script src="champions.js"></script>
+</body>
+</html>
